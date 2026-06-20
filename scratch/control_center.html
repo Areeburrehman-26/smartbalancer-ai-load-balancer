@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartBalancer OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#74f5ff",
+                        "on-tertiary-container": "#c2002b",
+                        "on-tertiary-fixed": "#410008",
+                        "surface-bright": "#39393b",
+                        "surface": "#131315",
+                        "surface-tint": "#00dbe7",
+                        "on-tertiary-fixed-variant": "#92001e",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#ebb2ff",
+                        "surface-container": "#201f21",
+                        "on-secondary-fixed-variant": "#74009f",
+                        "on-primary": "#00363a",
+                        "tertiary-fixed-dim": "#ffb3b2",
+                        "inverse-primary": "#00696f",
+                        "tertiary-container": "#ffd0ce",
+                        "outline": "#849495",
+                        "surface-container-low": "#1c1b1d",
+                        "surface-container-high": "#2a2a2c",
+                        "primary-container": "#00f2ff",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#006a71",
+                        "secondary": "#ebb2ff",
+                        "on-surface-variant": "#b9cacb",
+                        "tertiary": "#fff5f5",
+                        "secondary-container": "#b600f8",
+                        "primary": "#e1fdff",
+                        "on-secondary-fixed": "#320047",
+                        "on-secondary": "#520072",
+                        "surface-container-lowest": "#0e0e10",
+                        "outline-variant": "#3a494b",
+                        "inverse-on-surface": "#313032",
+                        "background": "#131315",
+                        "inverse-surface": "#e5e1e4",
+                        "on-secondary-container": "#fff6fc",
+                        "on-surface": "#e5e1e4",
+                        "on-error": "#690005",
+                        "surface-dim": "#131315",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#002022",
+                        "surface-variant": "#353437",
+                        "primary-fixed-dim": "#00dbe7",
+                        "on-background": "#e5e1e4",
+                        "tertiary-fixed": "#ffdad8",
+                        "surface-container-highest": "#353437",
+                        "on-tertiary": "#680012",
+                        "on-primary-fixed-variant": "#004f54",
+                        "secondary-fixed": "#f8d8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "stack-compact": "8px",
+                        "stack-loose": "32px",
+                        "margin": "24px",
+                        "panel-padding": "20px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Inter"],
+                        "data-mono": ["JetBrains Mono"],
+                        "headline-md": ["Space Grotesk"],
+                        "label-caps": ["Inter"],
+                        "headline-xl": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-base": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "data-mono": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-xl": ["40px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .glass-panel {
+            background-color: rgba(19, 19, 21, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(229, 225, 228, 0.1);
+        }
+        .glow-cyan { box-shadow: 0 0 15px rgba(0, 219, 231, 0.15); }
+        .glow-red { box-shadow: 0 0 15px rgba(255, 180, 171, 0.2); }
+        .glow-purple { box-shadow: 0 0 15px rgba(182, 0, 248, 0.15); }
+        .border-t-cyan { border-top: 1px solid theme('colors.surface-tint'); }
+        .border-t-red { border-top: 1px solid theme('colors.error'); }
+        .border-t-purple { border-top: 1px solid theme('colors.secondary-container'); }
+    </style>
+</head>
+<body class="font-body-base text-body-base bg-background text-on-background antialiased selection:bg-surface-tint selection:text-on-primary min-h-screen">
+<!-- TopAppBar -->
+<nav class="flex justify-between items-center px-6 h-16 w-full fixed top-0 z-50 bg-slate-950/70 backdrop-blur-xl border-b border-cyan-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-black tracking-widest text-cyan-400 drop-shadow-[0_0_8px_rgba(0,242,255,0.4)] font-['Space_Grotesk'] uppercase">SMARTBALANCER_OS</span>
+<div class="px-2 py-1 rounded border border-surface-tint/30 bg-surface-tint/10 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-surface-tint animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-surface-tint">AI_AUTO</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-500">
+<button class="hover:bg-white/5 hover:text-cyan-300 transition-all p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-white/5 hover:text-cyan-300 transition-all p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="hover:bg-white/5 hover:text-cyan-300 transition-all p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">terminal</span>
+</button>
+</div>
+<button class="bg-surface-tint text-on-primary px-4 py-2 rounded font-label-caps text-label-caps uppercase hover:bg-primary-fixed transition-colors active:scale-95 duration-150 shadow-[0_0_10px_rgba(0,219,231,0.3)]">Deploy Simulation</button>
+</div>
+</nav>
+<!-- SideNavBar & Main Content Wrapper -->
+<div class="flex h-screen pt-16">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 bottom-0 flex flex-col pt-8 pb-4 z-40 bg-slate-950/80 backdrop-blur-2xl border-r border-cyan-500/10 w-64 shadow-[10px_0_30px_rgba(0,0,0,0.4)]">
+<div class="px-6 mb-8">
+<h2 class="text-cyan-400 font-black font-['Space_Grotesk'] text-xs uppercase tracking-widest">NODE_ARCHITECT</h2>
+<p class="font-data-mono text-data-mono text-outline mt-1">V2.0.4-STABLE</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-3">
+<a class="flex items-center gap-4 px-3 py-2 rounded bg-cyan-500/10 text-cyan-400 border-r-2 border-cyan-400 shadow-[inset_0_0_15px_rgba(0,242,255,0.1)] font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-4 px-3 py-2 rounded text-slate-500 hover:text-slate-300 hover:bg-white/5 transition-colors font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">router</span>
+                    Traffic Flow
+                </a>
+<a class="flex items-center gap-4 px-3 py-2 rounded text-slate-500 hover:text-slate-300 hover:bg-white/5 transition-colors font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">analytics</span>
+                    Simulations
+                </a>
+<a class="flex items-center gap-4 px-3 py-2 rounded text-slate-500 hover:text-slate-300 hover:bg-white/5 transition-colors font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">receipt_long</span>
+                    System Logs
+                </a>
+<a class="flex items-center gap-4 px-3 py-2 rounded text-slate-500 hover:text-slate-300 hover:bg-white/5 transition-colors font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 duration-200">psychology</span>
+                    AI Insights
+                </a>
+</nav>
+<div class="px-6 mt-auto">
+<div class="p-3 rounded bg-surface border border-outline-variant mb-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant">Active Load: 84%</p>
+<div class="w-full h-1 bg-surface-container-high mt-2 rounded-full overflow-hidden">
+<div class="h-full bg-error w-[84%]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 text-slate-500 hover:text-slate-300 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined text-sm">shield</span> Security
+                    </a>
+<a class="flex items-center gap-3 text-slate-500 hover:text-slate-300 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined text-sm">help_center</span> Support
+                    </a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-64 p-margin overflow-y-auto">
+<!-- Row 1: Server Orchestration -->
+<section class="mb-gutter">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-stack-compact uppercase tracking-widest">SERVER_ORCHESTRATION</h3>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-gutter">
+<!-- Node 01 -->
+<div class="glass-panel border-t-cyan glow-cyan rounded p-panel-padding flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="font-data-mono text-data-mono text-on-surface">NODE_01</span>
+<span class="w-2 h-2 rounded-full bg-surface-tint shadow-[0_0_5px_rgba(0,219,231,0.8)]"></span>
+</div>
+<div class="flex justify-between items-end mt-2">
+<div>
+<p class="font-label-caps text-label-caps text-outline">CONN</p>
+<p class="font-headline-md text-headline-md text-surface-tint">1.2k</p>
+</div>
+<span class="font-data-mono text-data-mono text-outline text-xs">45%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-surface-tint w-[45%]"></div>
+</div>
+</div>
+<!-- Node 02 -->
+<div class="glass-panel border-t-cyan glow-cyan rounded p-panel-padding flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="font-data-mono text-data-mono text-on-surface">NODE_02</span>
+<span class="w-2 h-2 rounded-full bg-surface-tint shadow-[0_0_5px_rgba(0,219,231,0.8)]"></span>
+</div>
+<div class="flex justify-between items-end mt-2">
+<div>
+<p class="font-label-caps text-label-caps text-outline">CONN</p>
+<p class="font-headline-md text-headline-md text-surface-tint">1.5k</p>
+</div>
+<span class="font-data-mono text-data-mono text-outline text-xs">60%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-surface-tint w-[60%]"></div>
+</div>
+</div>
+<!-- Node 03 (Warning) -->
+<div class="glass-panel border-t-red glow-red rounded p-panel-padding flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="font-data-mono text-data-mono text-on-surface">NODE_03</span>
+<span class="w-2 h-2 rounded-full bg-error shadow-[0_0_5px_rgba(255,180,171,0.8)] animate-pulse"></span>
+</div>
+<div class="flex justify-between items-end mt-2">
+<div>
+<p class="font-label-caps text-label-caps text-outline">CONN</p>
+<p class="font-headline-md text-headline-md text-error">3.8k</p>
+</div>
+<span class="font-data-mono text-data-mono text-error text-xs">92%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-error w-[92%]"></div>
+</div>
+</div>
+<!-- Node 04 -->
+<div class="glass-panel border-t-cyan glow-cyan rounded p-panel-padding flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="font-data-mono text-data-mono text-on-surface">NODE_04</span>
+<span class="w-2 h-2 rounded-full bg-surface-tint shadow-[0_0_5px_rgba(0,219,231,0.8)]"></span>
+</div>
+<div class="flex justify-between items-end mt-2">
+<div>
+<p class="font-label-caps text-label-caps text-outline">CONN</p>
+<p class="font-headline-md text-headline-md text-surface-tint">800</p>
+</div>
+<span class="font-data-mono text-data-mono text-outline text-xs">30%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-surface-tint w-[30%]"></div>
+</div>
+</div>
+<!-- Node 05 (AI Auto) -->
+<div class="glass-panel border-t-purple glow-purple rounded p-panel-padding flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="font-data-mono text-data-mono text-on-surface">NODE_05</span>
+<span class="w-2 h-2 rounded-full bg-secondary-container shadow-[0_0_5px_rgba(182,0,248,0.8)]"></span>
+</div>
+<div class="flex justify-between items-end mt-2">
+<div>
+<p class="font-label-caps text-label-caps text-outline">CONN</p>
+<p class="font-headline-md text-headline-md text-secondary-container">2.1k</p>
+</div>
+<span class="font-data-mono text-data-mono text-outline text-xs">75%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-secondary-container w-[75%]"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

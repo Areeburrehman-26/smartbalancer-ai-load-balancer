@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smartbalancer-backend
+    ports:
+      - '3001:3001'
+    environment:
+      - PORT=3001
+      - FRONTEND_URL=http://localhost:5173
+      - NODE_ENV=production
+    networks:
+      - smartbalancer-net
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: smartbalancer-frontend
+    ports:
+      - '5173:5173'
+    environment:
+      - VITE_API_URL=http://backend:3001
+    depends_on:
+      - backend
+    networks:
+      - smartbalancer-net
+    restart: unless-stopped
+
+networks:
+  smartbalancer-net:
+    driver: bridge
